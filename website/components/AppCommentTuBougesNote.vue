@@ -228,7 +228,7 @@ const isOpen = ref(true)
   box-sizing: border-box;
   width: u(7.3);
   height: u(1.45);
-  border: 2px solid currentColor;
+  border: 2px solid var(--v-ctb-note-ink);
   border-radius: u(.35);
   font-family: 'Druk Wide', 'Wallop', sans-serif;
   font-weight: 500;

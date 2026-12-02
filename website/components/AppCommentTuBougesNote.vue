@@ -198,11 +198,18 @@ const isOpen = ref(true)
   flex-direction: column;
   align-items: flex-start;
   gap: u(.7);
-  padding: u(1.2) u(.3) u(.7) u(.7);
+  // When the card is wider than the 390px mockup (up to the 768px breakpoint), the
+  // column hugs the card's right edge and the extra room goes between logo and text.
+  // The right padding grows from .6u (~11px at 390px, scaled down below) to ~20px once
+  // there is room (100vw - 400px reaches 1.1rem at a 420px viewport). The small left
+  // padding is fine: the logo's box already ends with empty space after the "?".
+  margin-left: auto;
+  padding: u(1.2) clamp(u(.6), 100vw - 400px, 1.1rem) u(.7) u(.4);
 
   @media (min-width: 768px) {
     align-items: center;
     gap: u(1.7);
+    margin-left: 0;
     padding: u(1) u(1) 0;
   }
 }

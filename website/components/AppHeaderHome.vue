@@ -30,6 +30,10 @@
             v-html="formattedText"
     />
 
+    <!-- TEMPORARY: "Comment tu bouges ?" survey note. To remove it, delete this line,
+         components/AppCommentTuBougesNote.vue and public/font-comment-tu-bouges/ -->
+    <app-comment-tu-bouges-note/>
+
   </header>
 </template>
 

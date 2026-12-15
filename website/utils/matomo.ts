@@ -18,6 +18,11 @@ export function matomo(trackerUrl: string, siteId: string) {
     _paq.push(["disableCookies"]);
     // Filter, tab and media-player params: keep each page under a single URL in the reports.
     _paq.push(["setExcludedQueryParams", ["tab","tags","type","statut","status","target"]]);
+    // Not a repeating timer: when the visitor blurs the tab, hides it or leaves the page,
+    // Matomo sends one ping if at least 5 s (the minimum it accepts; default 15) have passed
+    // since the last tracking request. Without it a single-page visit always lasts 0 s.
+    // Pings are not page views (bounce rate is unaffected) and need no cookie.
+    _paq.push(['enableHeartBeatTimer', 5]);
     _paq.push(['trackPageView']);
     _paq.push(['enableLinkTracking']);
     (function() {

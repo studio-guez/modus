@@ -4,7 +4,10 @@ declare global {
     }
 }
 
-export function matomo() {
+// Only called when the runtime config carries a Matomo URL and site ID (see app.vue).
+// Those come from NUXT_PUBLIC_MATOMO_URL / NUXT_PUBLIC_MATOMO_SITE_ID, which only
+// production sets (shared/deploy.env): local dev and preprod never load the tracker.
+export function matomo(trackerUrl: string, siteId: string) {
 
     console.info('init matomo analytics')
 
@@ -18,9 +21,9 @@ export function matomo() {
     _paq.push(['trackPageView']);
     _paq.push(['enableLinkTracking']);
     (function() {
-        var u="//matomo.modus-ge.ch/";
+        var u = trackerUrl.endsWith('/') ? trackerUrl : trackerUrl + '/';
         _paq.push(['setTrackerUrl', u+'matomo.php']);
-        _paq.push(['setSiteId', '1']);
+        _paq.push(['setSiteId', siteId]);
         var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
         g.async=true; g.src=u+'matomo.js'; if (s && s.parentNode) s.parentNode.insertBefore(g,s);
     })();

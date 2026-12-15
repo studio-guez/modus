@@ -7,7 +7,12 @@ export default defineNuxtConfig({
         // Falls back to the public URL when empty. Env: NUXT_API_BASE_URL_SERVER
         apiBaseUrlServer: '',
         public: {
-            apiBaseUrl: 'http://localhost:8080' // overridden by NUXT_PUBLIC_API_BASE_URL
+            apiBaseUrl: 'http://localhost:8080', // overridden by NUXT_PUBLIC_API_BASE_URL
+            // Matomo analytics. Empty = no tracker loaded, which is the state of local dev
+            // and preprod; production sets them (MATOMO_* in shared/deploy.env).
+            // Env: NUXT_PUBLIC_MATOMO_URL, NUXT_PUBLIC_MATOMO_SITE_ID
+            matomoUrl: '',
+            matomoSiteId: '',
         }
     },
 

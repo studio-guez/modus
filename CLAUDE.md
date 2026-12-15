@@ -136,6 +136,10 @@ tags and highlights); reuse them rather than hand-rolling image/tag payloads.
   actualités during SSR.
 - `middleware/redirect-media.global.ts` re-routes `/media/site/*` requests back to the CMS host —
   media files are always served by the backend, never bundled.
+- Matomo (`utils/matomo.ts`, started from `app.vue`) loads only when `public.matomoUrl` and
+  `public.matomoSiteId` are set. They come from `MATOMO_URL` / `MATOMO_SITE_ID`, set by hand in
+  production's `shared/deploy.env` and read by `compose.prod.yml`; dev and preprod never track. Keep
+  `disableCookies`: the cookie banner promises YouTube is the only cookie source.
 - `server/routes/health.ts` returns `ok` without touching the CMS. It exists for the compose
   healthcheck — keep it dependency-free, otherwise a slow API fails the whole deploy.
 - `server/routes/sitemap.xml.ts` builds the sitemap from the CMS `sitemap-data.json` endpoint.

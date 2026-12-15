@@ -1,6 +1,6 @@
 declare global {
     interface Window {
-        _paq: string[][]
+        _paq: unknown[][]
     }
 }
 
@@ -10,11 +10,15 @@ export function matomo() {
 
     var _paq = window._paq = window._paq || [];
     /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+    // Not in Matomo's generated snippet, but required: the cookie banner (AppCookie.vue)
+    // tells visitors that YouTube is the only thing setting cookies on the site.
     _paq.push(["disableCookies"]);
+    // Filter, tab and media-player params: keep each page under a single URL in the reports.
+    _paq.push(["setExcludedQueryParams", ["tab","tags","type","statut","status","target"]]);
     _paq.push(['trackPageView']);
     _paq.push(['enableLinkTracking']);
     (function() {
-        var u="//analytics.modus-ge.ch/";
+        var u="//matomo.modus-ge.ch/";
         _paq.push(['setTrackerUrl', u+'matomo.php']);
         _paq.push(['setSiteId', '1']);
         var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];

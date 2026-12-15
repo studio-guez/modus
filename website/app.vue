@@ -73,8 +73,12 @@ useSeoMeta({
     twitterCard: 'summary_large_image',
 })
 
-if (import.meta.client) {
-    matomo()
+// Analytics run only where the environment provides a Matomo URL and site ID:
+// production sets them, local dev and preprod leave them empty.
+const {matomoUrl, matomoSiteId} = useRuntimeConfig().public
+if (import.meta.client && matomoUrl && matomoSiteId) {
+    // String(): Nuxt parses a numeric env value such as "1" into a number.
+    matomo(String(matomoUrl), String(matomoSiteId))
     useRouter().afterEach((to, from) => {
         updateMatomoWithNavigation(from.fullPath)
     })

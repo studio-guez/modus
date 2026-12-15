@@ -494,6 +494,29 @@ time — the image ships the tracked `website/robots.txt` there, and the deploye
 stack bind-mounts `shared/website/robots.txt` over it. Edit that file on the
 server to lock crawlers out of preprod: no rebuild, and no restart either.
 
+### Analytics (Matomo)
+
+The website loads the Matomo tracker (`website/utils/matomo.ts`) only when its
+runtime config holds a Matomo URL and site ID (`NUXT_PUBLIC_MATOMO_URL`,
+`NUXT_PUBLIC_MATOMO_SITE_ID`). Both are empty by default, so local dev sends
+nothing. On the servers, `compose.prod.yml` fills them from `MATOMO_URL` and
+`MATOMO_SITE_ID` in `shared/deploy.env`. Set those by hand **on production
+only** (`deploy.env.example` has them commented out):
+
+```bash
+# $DEPLOY_PATH/shared/deploy.env (production)
+MATOMO_URL=https://matomo.modus-ge.ch
+MATOMO_SITE_ID=1
+```
+
+Preprod leaves them out, so it sends no analytics. A change takes effect on the
+next deploy, or right away with `docker compose --env-file … up -d`, which
+recreates the website container. If production is missing them, deploys still
+succeed but nothing is tracked.
+
+The tracker runs with cookies disabled, because the cookie banner tells visitors
+that only YouTube sets cookies.
+
 ### Password-protecting a site (HTTP Basic auth)
 
 Preproduction is exposed on the public internet exactly like production, so the

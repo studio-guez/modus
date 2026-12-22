@@ -7,10 +7,10 @@
  * form fields without relying on an external anti-spam service.
  *
  * Returns a numeric score per field rather than a binary flag so the caller
- * can decide the appropriate action:
- *   total score ≥ 7  → very high confidence spam → silently discard
- *   total score ≥ 3  → suspicious → deliver with '[À VÉRIFIER]' subject prefix
- *   total score  < 3 → clean → deliver normally
+ * decides what to do with the total. The contact controller
+ * (site/controllers/contact.php) currently uses a single threshold:
+ *   total score ≥ 4 → spam → silently discard
+ *   total score  < 4 → deliver normally
  *
  * Checks are intentionally conservative. Generic programming terms
  * (function, select … from, template literals) are not flagged; only

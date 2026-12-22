@@ -183,9 +183,13 @@ The honeypot, rate limit and spam score all return the same fake success message
 feedback; only validation errors and a failed send reach the visitor. The matching client is
 `website/components/AppForm.vue`, which POSTs to `<apiBaseUrl>/contact`.
 
-Submissions are **not stored**: each valid one is a single email to `info@modus-ge.ch` (reply-to
-the sender), and the only server-side trace is the rate-limit counter (IP hash, 15-minute TTL).
-A failed send or a spam false positive is therefore lost for good.
+Kirby does **not store** submissions: each valid one is a single email to `info@modus-ge.ch`
+(reply-to the sender), so a failed send or a spam false positive is lost for good. `AppForm.vue`
+must keep sending the fields in the request **body** (`URLSearchParams`, a CORS simple request),
+never the query string: Apache's `combined` log format records the full request line, so a query
+string would put every submission (name, email, description) in plain text in the Docker logs and
+any reverse-proxy log. The controller's `get()` reads both, so nothing server-side catches a
+regression.
 
 ## Deploy / CI notes
 

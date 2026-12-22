@@ -96,17 +96,22 @@ async function sendMessageData() {
         return
     }
 
-    const contactUrl = new URL(`${apiBaseUrl}/contact?`)
+    // Fields go in the request body, never the URL: Apache logs every request
+    // line, so a query string would put each submission (name, email, message)
+    // in the server logs. URLSearchParams is sent as x-www-form-urlencoded, which
+    // keeps this a CORS "simple" request (no preflight) and lands in PHP's $_POST.
+    const body = new URLSearchParams()
 
     for(const itemKey in formData) {
-        contactUrl.searchParams.append(itemKey, formData[itemKey] )
+        body.append(itemKey, formData[itemKey])
     }
 
     try {
         const response = await fetch(
-            contactUrl.href,
+            `${apiBaseUrl}/contact`,
             {
                 method: 'POST',
+                body,
             }
         )
 

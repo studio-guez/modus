@@ -177,10 +177,15 @@ Deleting a `tag` page also strips its `page://` UUID from every page referencing
 
 `site/controllers/contact.php` layers, in order: honeypot field (`website`), IP-hashed rate limiting
 via the `contact-form` file cache (10 per 15 min), input collection that keeps raw values for
-analysis, Kirby validation, then `_utils/SpamGuard.php` heuristic scoring (≥7 silently discarded,
-≥3 delivered with a `[À VÉRIFIER]` subject prefix). Every rejection path returns the same fake
-success message so bots get no feedback. The matching client is `website/components/AppForm.vue`,
-which POSTs to `<apiBaseUrl>/contact`.
+analysis, Kirby validation, then `_utils/SpamGuard.php` heuristic scoring: a total of ≥4 is
+silently discarded, anything below is delivered as-is (there is no "suspicious" tier any more).
+The honeypot, rate limit and spam score all return the same fake success message so bots get no
+feedback; only validation errors and a failed send reach the visitor. The matching client is
+`website/components/AppForm.vue`, which POSTs to `<apiBaseUrl>/contact`.
+
+Submissions are **not stored**: each valid one is a single email to `info@modus-ge.ch` (reply-to
+the sender), and the only server-side trace is the rate-limit counter (IP hash, 15-minute TTL).
+A failed send or a spam false positive is therefore lost for good.
 
 ## Deploy / CI notes
 

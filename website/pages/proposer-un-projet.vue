@@ -27,6 +27,13 @@ import AppPage from "~/components/AppPage.vue";
 import {ApiFetchPage} from "~/composable/adminApi/apiFetch";
 import {useCmsPageMeta} from "~/composable/main";
 
+// TEMPORARY (December 2026): the page is switched off until January 4th and sends
+// visitors to the home page. 302 on purpose: browsers cache a 301, which would
+// outlive the reactivation. To reactivate, delete this definePageMeta block.
+definePageMeta({
+    middleware: () => navigateTo('/', {redirectCode: 302}),
+})
+
 const {data: pageData} = await useAsyncData('page-proposer-un-projet', () => ApiFetchPage('proposer-un-projet'))
 
 useCmsPageMeta(pageData)

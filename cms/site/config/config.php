@@ -208,6 +208,19 @@ return [
             'method' => 'GET|POST',
             'action' => function () {
                 header("Access-Control-Allow-Origin: *");
+
+                // TEMPORARY (December 2026): the contact form is switched off until
+                // January 4th, together with the redirect in
+                // website/pages/proposer-un-projet.vue. Hiding the page alone does not
+                // stop bots, which POST here directly. Same JSON shape as
+                // templates/contact.php so the form shows the message if reached.
+                // To reactivate, delete this block.
+                return \Kirby\Cms\Response::json([
+                    'succes' => false,
+                    'alert'  => ['error' => 'Le formulaire est temporairement désactivé.'],
+                    'data'   => false,
+                ], 503);
+
                 return Page::factory([
                     'template'  => 'contact',
                     'slug'      => 'contact',
